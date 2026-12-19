@@ -146,6 +146,27 @@ const base = pathToFileURL(process.argv[2] || join(__dirname, "../index.html")).
     await expect("#scaled", /1,25 bardak su/);
     assert.deepEqual(errors, []);
     console.log("12 araç çevrimdışı çalıştı.");
+
+    // Sunucunun /toplum isteğine yönlendirme yapmadan HTML döndürdüğü durumu taklit et.
+    if (!process.argv[2]) {
+      const web = await browser.newPage({ offline: true });
+      const wrongPaths = [];
+      await web.route("**/*", route => {
+        const { pathname } = new URL(route.request().url());
+        if (pathname === "/toplum") return route.fulfill({ path: join(__dirname, "../index.html") });
+        if (!pathname.startsWith("/toplum/")) {
+          wrongPaths.push(pathname);
+          return route.abort();
+        }
+        return route.fulfill({ path: join(__dirname, "..", pathname.slice(8)) });
+      });
+      await web.goto("https://test.invalid/toplum#kitap");
+      assert.equal(web.url(), "https://test.invalid/toplum/#kitap");
+      assert.equal(await web.locator(".card").count(), 12);
+      assert.equal(await web.textContent("#workspace h1", {timeout: 3000}), "Kitap Döngüsü");
+      assert.deepEqual(wrongPaths, []);
+      console.log("Klasör adresi ve doğrudan bağlantı çalıştı.");
+    }
   } finally {
     await browser.close();
   }

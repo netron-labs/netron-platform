@@ -6,7 +6,18 @@
   <meta name="description" content="Netron Labs'ın eğitim, dayanışma, erişilebilirlik ve günlük yaşam için hazırladığı 12 ücretsiz Türkçe araç.">
   <meta name="referrer" content="no-referrer">
   <title>Toplum için araçlar · Netron Labs</title>
-  <link rel="stylesheet" href="stil.css">
+  <script id="style-loader">
+    // Bazı statik sunucular klasörü son eğik çizgi olmadan da sunar.
+    if (location.protocol.startsWith("http") && location.pathname.endsWith("/toplum")) {
+      const url = new URL(location.href);
+      url.pathname += "/";
+      history.replaceState(null, "", url);
+    }
+    const styleLink = document.createElement("link");
+    styleLink.rel = "stylesheet";
+    styleLink.href = "stil.css";
+    document.head.append(styleLink);
+  </script>
 </head>
 <body>
   <header class="bar">
@@ -22,6 +33,7 @@
   </header>
   <main class="wrap" id="main">
     <noscript>Bu araçları kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</noscript>
+    <p id="load-error" class="error" role="alert" hidden>Bir dosya yüklenemedi. Klasörün tamamını indirin veya sayfayı yenileyin.</p>
     <div id="home">
       <div class="hero">
         <div class="intro">
@@ -81,20 +93,21 @@
     <p>Tarayıcı verilerini temizlemek, dosyanın yerini değiştirmek veya gizli pencereyi kapatmak kayıtlarınıza erişimi sonlandırabilir. Ortak cihazlarda kişisel bilgi girmeyin.</p>
     <form method="dialog"><button>Kapat</button></form>
   </dialog>
-  <script src="hesap.js"></script>
-  <script src="ortak.js"></script>
-  <script src="projeler/ihtiyac.js"></script>
-  <script src="projeler/okuma.js"></script>
-  <script src="projeler/islem.js"></script>
-  <script src="projeler/fiyat.js"></script>
-  <script src="projeler/gonullu.js"></script>
-  <script src="projeler/iletisim.js"></script>
-  <script src="projeler/kart.js"></script>
-  <script src="projeler/kiler.js"></script>
-  <script src="projeler/kitap.js"></script>
-  <script src="projeler/renk.js"></script>
-  <script src="projeler/grup.js"></script>
-  <script src="projeler/sofra.js"></script>
-  <script src="katalog.js"></script>
+  <script id="script-loader">
+    const sources = [
+      "hesap.js", "ortak.js",
+      "projeler/ihtiyac.js", "projeler/okuma.js", "projeler/islem.js", "projeler/fiyat.js",
+      "projeler/gonullu.js", "projeler/iletisim.js", "projeler/kart.js", "projeler/kiler.js",
+      "projeler/kitap.js", "projeler/renk.js", "projeler/grup.js", "projeler/sofra.js",
+      "katalog.js"
+    ];
+    for (const src of sources) {
+      const script = document.createElement("script");
+      script.async = false;
+      script.src = src;
+      script.onerror = () => { document.getElementById("load-error").hidden = false; };
+      document.body.append(script);
+    }
+  </script>
 </body>
 </html>
