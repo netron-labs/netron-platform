@@ -1,0 +1,8 @@
+{
+  "yazim": {"prompt":"IŞIK kelimesini küçük harflerle yaz.","accepted":["ışık"]},
+  "sehir": {"prompt":"Boğaziçi Köprüsü hangi şehirdedir? Sadece adı yaz.","accepted":["İstanbul"]},
+  "islem": {"prompt":"Dört kutuda üçer kalem var. Beşi satıldı. Kaç kalem kaldı?","accepted":["7","yedi"]},
+  "sira": {"prompt":"Ece, Mert’ten önce ve Ada’dan sonra geldi. İlk kim geldi?","accepted":["Ada"]},
+  "ek": {"prompt":"Evlerimizden sözcüğünün kökü nedir?","accepted":["ev"]},
+  "zaman": {"prompt":"Saat 23.45’ten 30 dakika sonrası kaçtır?","accepted":["00.15","00:15"]}
+}

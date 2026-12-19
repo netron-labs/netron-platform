@@ -17,6 +17,13 @@ Netron Labs; konuşma tabanlı AI deneyimleri, web servisleri ve gelecekteki cih
 | **Nethost** | Açık | İşletmeler için yönetilen web sitesi hizmeti |
 | **Netron OS** | Yakında | Akıllı masaüstü deneyimi konsepti |
 
+## Açık kaynak araçları
+
+Python 3.10 ve üzeriyle yerel olarak çalışır. Kurulum ve örnekler için araç adını seçin.
+
+- [Türkçe kısa yanıt değerlendirmesi](tools/turkce-eval/) ile model yanıtlarını puanlayın ve eksik cevapları bulun.
+- [ProTok metin analizi](tools/protok-analiz/) ile Türkçe derlemlerde sözcük sıklığını inceleyin.
+
 ## Yol Haritası
 
 ![Netron Labs yol haritası](assets/roadmap.svg)
