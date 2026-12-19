@@ -17,6 +17,19 @@ Netron Labs; konuşma tabanlı AI deneyimleri, web servisleri ve gelecekteki cih
 | **Nethost** | Açık | İşletmeler için yönetilen web sitesi hizmeti |
 | **Netron OS** | Yakında | Akıllı masaüstü deneyimi konsepti |
 
+## Toplum projeleri
+
+**[12 ücretsiz aracı aç](https://netron-platform.vercel.app/toplum/)** · [Kaynak kodu ve çevrimdışı kullanım](toplum/)
+
+Netron Labs'ın Türkçe araçlarını üyelik olmadan kullanabilirsiniz. Hesaplamalar tarayıcıda yapılır.
+
+| Alan | Araçlar |
+| --- | --- |
+| Dayanışma | İhtiyaç Panosu, Gönüllü Çizelgesi, Kitap Döngüsü |
+| Erişilebilirlik | Rahat Oku, Sesim Kartları, Renk Kontrastı |
+| Eğitim | İşlem Atölyesi, Çalışma Kartları, Grup Kur |
+| Günlük yaşam | Birim Fiyat, Kiler Takibi, Sofra Ölçeği |
+
 ## Açık kaynak araçları
 
 Python 3.10 ve üzeriyle yerel olarak çalışır. Kurulum ve örnekler için araç adını seçin.

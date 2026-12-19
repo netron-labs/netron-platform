@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Netron Labs'ın eğitim, dayanışma, erişilebilirlik ve günlük yaşam için hazırladığı 12 ücretsiz Türkçe araç.">
+  <meta name="referrer" content="no-referrer">
+  <title>Toplum için araçlar · Netron Labs</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap line">
+      <a href="#anasayfa" class="brand" aria-label="Netron Labs ana sayfa">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="10" fill="#123b36"/>
+          <path d="M7 25V9h5l10 10V9h5v16h-5L12 15v10Z" fill="#b6f693"/>
+        </svg>Netron Labs
+      </a>
+      <button id="info" class="quiet" type="button">Nasıl çalışır?</button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <noscript>Bu araçları kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</noscript>
+    <div id="home">
+      <div class="hero">
+        <div class="intro">
+          <span class="eyebrow">TOPLUM PROJELERİ</span>
+          <h1 tabindex="-1">Herkes için araçlar<span>.</span></h1>
+          <p>Sınıfta, mahallede ve evde kullanabileceğiniz 12 ücretsiz araç. Üyelik gerekmez.</p>
+        </div>
+        <svg class="mural" viewBox="0 0 440 240" fill="none" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="5" cy="5" r="2.4" fill="#144a40"/>
+            </pattern>
+          </defs>
+          <path d="M240 240V78a40 40 0 0 1 40-40h160v202" fill="#a8d8f9"/>
+          <path fill="url(#dots)" d="M351 40h92v83h-92z"/>
+          <circle cx="278" cy="91" r="34" fill="#ffcc58"/>
+          <path d="M194 240c0-65 53-118 118-118s118 53 118 118h-48a70 70 0 0 0-140 0Z" fill="#12665a"/>
+          <path d="M319 240a123 123 0 0 1 123-123v123" fill="#bded90"/>
+          <path d="M354 240a88 88 0 0 1 88-88m-60 88a60 60 0 0 1 60-60m-32 60a32 32 0 0 1 32-32" stroke="#307563" stroke-width="3"/>
+          <path d="M0 240a120 120 0 0 1 240 0" fill="#ffca56"/>
+          <path d="M60 240a94 94 0 0 1 188 0" fill="#fa8061"/>
+          <path d="M157 175V90" stroke="#153f37" stroke-width="7"/>
+          <path d="M157 152c-39 0-61-19-61-49 35 0 61 19 61 49Zm0-14c0-30 21-51 55-51 0 30-19 51-55 51Z" fill="#153f37"/>
+          <g fill="#9979e3">
+            <rect x="139" y="10" width="36" height="98" rx="18"/>
+            <rect x="139" y="10" width="36" height="98" rx="18" transform="rotate(60 157 59)"/>
+            <rect x="139" y="10" width="36" height="98" rx="18" transform="rotate(120 157 59)"/>
+          </g>
+          <circle cx="157" cy="59" r="15" fill="#ffdc83"/>
+          <path d="M62 47q0 26 26 26-26 0-26 26 0-26-26-26 26 0 26-26Z" fill="#12665a"/>
+          <path d="M142 240a93 93 0 0 1 186 0" fill="#163e38"/>
+          <path d="M234 240c-13-18-36-14-50-14v-44c19 0 36-2 50 13 14-15 31-13 50-13v44c-14 0-37-4-50 14Z" fill="#fff7dd"/>
+          <path stroke="#163e38" stroke-width="3" d="M234 192v48"/>
+        </svg>
+      </div>
+      <div class="tools">
+        <div role="group" aria-label="Kategoriler" id="filters"></div>
+        <label class="search">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" aria-label="Araç ara" placeholder="Araç ara">
+        </label>
+      </div>
+      <div class="sr" id="count" role="status"></div>
+      <div id="grid"></div>
+      <div id="empty" hidden><p>Bu aramayla eşleşen araç yok.</p><button id="reset">Tüm araçları göster</button></div>
+    </div>
+    <article id="workspace" hidden></article>
+  </main>
+  <footer class="wrap line">
+    <span>Netron Labs · Toplum projeleri</span>
+    <a href="https://github.com/netron-labs/netron-platform/tree/main/toplum" rel="noopener noreferrer">GitHub'da incele ↗</a>
+  </footer>
+  <dialog id="help" aria-labelledby="help-title">
+    <h2 id="help-title">Nasıl çalışır?</h2>
+    <p>Bir araç seçip hemen başlayın. Araçlar girdiğiniz bilgileri sunucuya göndermez. İnternetsiz kullanmak için tek dosyalık sürümü veya indirdiğiniz klasördeki index.html dosyasını açın.</p>
+    <p>İhtiyaç Panosu, Kitap Döngüsü ve Kiler Takibi kayıtlarını bu tarayıcıda tutar. Diğer araçlardan çıktığınızda girdileriniz silinir. Önemli kayıtları dosyaya yedekleyin.</p>
+    <p>Tarayıcı verilerini temizlemek, dosyanın yerini değiştirmek veya gizli pencereyi kapatmak kayıtlarınıza erişimi sonlandırabilir. Ortak cihazlarda kişisel bilgi girmeyin.</p>
+    <form method="dialog"><button>Kapat</button></form>
+  </dialog>
+  <script src="hesap.js"></script>
+  <script src="ortak.js"></script>
+  <script src="projeler/ihtiyac.js"></script>
+  <script src="projeler/okuma.js"></script>
+  <script src="projeler/islem.js"></script>
+  <script src="projeler/fiyat.js"></script>
+  <script src="projeler/gonullu.js"></script>
+  <script src="projeler/iletisim.js"></script>
+  <script src="projeler/kart.js"></script>
+  <script src="projeler/kiler.js"></script>
+  <script src="projeler/kitap.js"></script>
+  <script src="projeler/renk.js"></script>
+  <script src="projeler/grup.js"></script>
+  <script src="projeler/sofra.js"></script>
+  <script src="katalog.js"></script>
+</body>
+</html>
