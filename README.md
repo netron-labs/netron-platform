@@ -67,6 +67,18 @@ Python 3.10 ve üzeriyle yerel olarak çalışır. Kurulum ve örnekler için ar
 - Açık ürün yol haritası ve düzenli iyileştirme
 - Küçük ekiplerle hızlı deney, ölçüm ve öğrenme
 
+## Katkıda bulunma
+
+Hata bildirimleri ve küçük, odaklı pull request'ler ile katkıda bulunabilirsiniz.
+
+- Hata bildirirken ilgili aracı, beklenen sonucu, gerçekleşen sonucu ve tekrar üretme adımlarını belirtin.
+- Türkçe metin işleme değişikliklerinde `ç, ğ, ı, İ, ö, ş, ü` karakterlerini ve boş girdileri kontrol edin.
+- Tarayıcı araçlarında mobil görünümü, klavye kullanımını ve çevrimdışı çalışma davranışını kontrol edin.
+- Pull request açıklamasında değişikliğin amacını, doğrulama adımlarını ve varsa bilinen sınırlamaları yazın.
+- Örnek verilerde gerçek kişisel bilgiler, API anahtarları veya erişim belirteçleri kullanmayın.
+
+[Hata bildir veya öneri sun](https://github.com/netron-labs/netron-platform/issues/new) · [Pull request'leri incele](https://github.com/netron-labs/netron-platform/pulls)
+
 ## İletişim
 
 Startup programları, iş birlikleri, ürün pilotları veya Nethost talepleri için:
