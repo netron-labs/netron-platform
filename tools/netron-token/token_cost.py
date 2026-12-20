@@ -13,6 +13,11 @@ def cost(input_tokens, output_tokens, input_rate, output_rate, cached_tokens=0, 
         raise ValueError("Invalid rates")
     return ((i-c)*ir + c*cr + o*orate)/Decimal(1000000)
 
+def batch_cost(records, input_rate, output_rate, cached_rate=None):
+    """Sum usage records with a shared pricing schedule."""
+    return sum((cost(row["input_tokens"], row["output_tokens"], input_rate, output_rate,
+                     row.get("cached_tokens", 0), cached_rate) for row in records), Decimal(0))
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
