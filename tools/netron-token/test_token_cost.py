@@ -1,6 +1,6 @@
 import unittest
 from decimal import Decimal
-from token_cost import cost
+from token_cost import cost, batch_cost
 
 class CostTests(unittest.TestCase):
     def test_standard(self):
@@ -13,3 +13,13 @@ class CostTests(unittest.TestCase):
         for args in [(-1,0,2,4),(1,0,2,4,2),(1,0,"NaN",4)]:
             with self.assertRaises(ValueError):
                 cost(*args)
+
+    def test_batch(self):
+        records = [{"input_tokens": 1000000, "output_tokens": 0},
+                   {"input_tokens": 1000000, "output_tokens": 500000, "cached_tokens": 500000}]
+        self.assertEqual(batch_cost(records, 2, 4, 1), Decimal("5.5"))
+        self.assertEqual(batch_cost([], 2, 4), Decimal(0))
+
+    def test_batch_invalid_count(self):
+        with self.assertRaises(ValueError):
+            batch_cost([{"input_tokens": 1, "output_tokens": 0, "cached_tokens": 2}], 2, 4)
