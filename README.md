@@ -37,6 +37,8 @@ Python 3.10 ve üzeriyle yerel olarak çalışır. Kurulum ve örnekler için ar
 - [Türkçe kısa yanıt değerlendirmesi](tools/turkce-eval/) ile model yanıtlarını puanlayın ve eksik cevapları bulun.
 - [ProTok metin analizi](tools/protok-analiz/) ile Türkçe derlemlerde sözcük sıklığını inceleyin.
 
+- [Türkçe Metin Kontrolü](tools/turkce-metin-kontrol/) ile çevrimdışı JSON metin istatistikleri üretin.
+
 ## Yol Haritası
 
 ![Netron Labs yol haritası](assets/roadmap.svg)
