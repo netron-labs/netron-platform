@@ -10,6 +10,11 @@ Netron Labs; konuşma tabanlı AI deneyimleri, web servisleri ve gelecekteki cih
 
 ![Netron Labs ürün haritası](assets/product-map.svg)
 
+## Yapay zekâ geliştirici araçları
+
+- [Netron Context](tools/netron-context/): kaynak kodunu yapay zekâ için Markdown bağlam paketine dönüştürün.
+- [Netron Token](tools/netron-token/): giriş, çıkış ve önbellek token maliyetlerini hesaplayın.
+
 ## Ürün Haritası
 
 | Ürün | Durum | Odak |
