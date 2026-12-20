@@ -14,3 +14,9 @@ Exports selected source and documentation files with relative paths, within a ch
 ## Türkçe
 
 Kaynak kodlarını ve dokümantasyonu dosya yollarıyla birlikte Markdown biçimine dönüştürür. Gizli dosyalar, bağımlılık klasörleri ve bazı hassas bilgi kalıpları atlanır. Ağ bağlantısı kullanmaz. Gizli bilgi tespiti kesin değildir; çıktıyı paylaşmadan önce inceleyin. Bütçe token değil karakter sayısıdır. GitHub depolarını önce yerel olarak klonlayın.
+
+## File selection / Dosya seçimi
+
+`python context.py ./project --include '*.py' --exclude 'tests/*' --output context.md`
+
+Output must not already exist. / Çıktı dosyası önceden mevcut olmamalıdır.
