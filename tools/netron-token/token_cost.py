@@ -1,0 +1,32 @@
+"""Netron Token 1.0 — calculate costs from measured token counts."""
+import argparse
+from decimal import Decimal
+
+__version__ = "1.0.0"
+
+def cost(input_tokens, output_tokens, input_rate, output_rate, cached_tokens=0, cached_rate=None):
+    i, o, c = input_tokens, output_tokens, cached_tokens
+    if any(type(n) is not int or n < 0 for n in (i,o,c)) or c > i:
+        raise ValueError("Invalid token counts")
+    ir, orate, cr = map(lambda x: Decimal(str(x)), (input_rate, output_rate, input_rate if cached_rate is None else cached_rate))
+    if any(not n.is_finite() or n < 0 for n in (ir,orate,cr)):
+        raise ValueError("Invalid rates")
+    return ((i-c)*ir + c*cr + o*orate)/Decimal(1000000)
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--version", action="version", version=__version__)
+    p.add_argument("input_tokens", type=int)
+    p.add_argument("output_tokens", type=int)
+    p.add_argument("input_rate", type=Decimal)
+    p.add_argument("output_rate", type=Decimal)
+    p.add_argument("--cached-tokens", type=int, default=0)
+    p.add_argument("--cached-rate", type=Decimal)
+    a = p.parse_args()
+    try:
+        print(cost(a.input_tokens,a.output_tokens,a.input_rate,a.output_rate,a.cached_tokens,a.cached_rate))
+    except ValueError as exc:
+        p.error(str(exc))
+
+if __name__ == "__main__":
+    main()
