@@ -1,5 +1,12 @@
 # Netron Context 1.0.1
 
+## Windows indir / Download for Windows
+
+[Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
+
+Windows x64 prerelease. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
+
+
 Local source-to-Markdown exporter / Yerel kaynak kodu bağlam aktarıcısı.
 
 Python 3.10+, no external dependencies.
