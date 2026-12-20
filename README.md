@@ -1,5 +1,7 @@
 # Netron Labs
 
+[English documentation](README.en.md) · [Ücretsiz araçları hemen dene](https://netron-platform.vercel.app/toplum/)
+
 > Yapay zeka destekli dijital ürünler için Türkiye merkezli bağımsız ürün ve araştırma stüdyosu.
 
 Netron Labs; konuşma tabanlı AI deneyimleri, web servisleri ve gelecekteki cihaz yazılımları üzerinde çalışan bir ürün laboratuvarıdır. Bu depo, ürünlerimizin genel haritasını ve herkese açık yol haritamızı bir araya getirir.
