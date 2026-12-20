@@ -1,4 +1,4 @@
-# Netron Token 1.0.0
+# Netron Token 1.0.1
 
 Python 3.10+. Offline API cost calculator using actual token counts and user-provided prices per million tokens.
 
