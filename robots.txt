@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://netron-platform.vercel.app/sitemap.xml
