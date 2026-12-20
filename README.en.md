@@ -1,5 +1,12 @@
 # Netron Labs
 
+## Download for Windows
+
+[Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
+
+Windows x64 prerelease. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
+
+
 Independent Turkish-language AI research and digital tools.
 
 [Turkish README](README.md) | [Try the free browser tools](https://netron-platform.vercel.app/toplum/)
