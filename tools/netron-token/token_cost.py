@@ -1,5 +1,6 @@
 """Netron Token 1.0 — calculate costs from measured token counts."""
 import argparse
+import json
 from decimal import Decimal
 
 __version__ = "1.0.0"
@@ -21,6 +22,7 @@ def batch_cost(records, input_rate, output_rate, cached_rate=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
+    p.add_argument("--batch", help="JSON array of usage records")
     p.add_argument("input_tokens", type=int)
     p.add_argument("output_tokens", type=int)
     p.add_argument("input_rate", type=Decimal)
@@ -29,8 +31,15 @@ def main():
     p.add_argument("--cached-rate", type=Decimal)
     a = p.parse_args()
     try:
-        print(cost(a.input_tokens,a.output_tokens,a.input_rate,a.output_rate,a.cached_tokens,a.cached_rate))
-    except ValueError as exc:
+        if a.batch:
+            with open(a.batch, encoding="utf-8") as f:
+                records = json.load(f)
+            if not isinstance(records, list):
+                raise ValueError("Expected a JSON array")
+            print(batch_cost(records, a.input_rate, a.output_rate, a.cached_rate))
+        else:
+            print(cost(a.input_tokens,a.output_tokens,a.input_rate,a.output_rate,a.cached_tokens,a.cached_rate))
+    except (ValueError, OSError, KeyError, TypeError) as exc:
         p.error(str(exc))
 
 if __name__ == "__main__":
