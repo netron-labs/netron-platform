@@ -4,6 +4,11 @@ Independent Turkish-language AI research and digital tools.
 
 [Turkish README](README.md) | [Try the free browser tools](https://netron-platform.vercel.app/toplum/)
 
+## Developer tools
+
+- [Netron Context](tools/netron-context/): export local source files into bounded Markdown context for AI coding assistants.
+- [Netron Token](tools/netron-token/): calculate API usage costs, including cached input tokens.
+
 ## Free community tools
 
 Twelve browser tools cover accessibility, education, everyday calculations and community organization. No membership is required.
