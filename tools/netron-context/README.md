@@ -20,3 +20,9 @@ Kaynak kodlarını ve dokümantasyonu dosya yollarıyla birlikte Markdown biçim
 `python context.py ./project --include '*.py' --exclude 'tests/*' --output context.md`
 
 Output must not already exist. / Çıktı dosyası önceden mevcut olmamalıdır.
+
+## Windows desktop / Windows masaüstü
+
+Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. Windows binaries and GUI behavior have not yet been verified.
+
+Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Windows derlemesi ve arayüz testleri henüz doğrulanmadı.
