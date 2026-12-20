@@ -9,7 +9,7 @@ from pathlib import Path
 
 def analyze(text: str) -> dict:
     text = unicodedata.normalize("NFC", text)
-    normalized = text.translate(str.maketrans({"I": "ı", "İ": "i"})).lower()
+    normalized = text.translate(str.maketrans({"I": "ı", "İ": "i", "’": "'"})).lower()
     words = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)*", normalized)
     counts = Counter(words)
     return {
