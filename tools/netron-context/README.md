@@ -1,0 +1,16 @@
+# Netron Context
+
+Local source-to-Markdown exporter / Yerel kaynak kodu bağlam aktarıcısı.
+
+Python 3.10+, no external dependencies.
+
+```sh
+python context.py /path/to/project --budget 100000 > context.md
+python -m unittest -v
+```
+
+Exports selected source and documentation files with relative paths, within a character budget. Hidden files, common dependency folders and suspicious credential patterns are skipped. No network calls. This is not a complete secret scanner: inspect the output before sharing it with any AI service. The budget is characters, not tokens. GitHub repositories must first be cloned locally.
+
+## Türkçe
+
+Kaynak kodlarını ve dokümantasyonu dosya yollarıyla birlikte Markdown biçimine dönüştürür. Gizli dosyalar, bağımlılık klasörleri ve bazı hassas bilgi kalıpları atlanır. Ağ bağlantısı kullanmaz. Gizli bilgi tespiti kesin değildir; çıktıyı paylaşmadan önce inceleyin. Bütçe token değil karakter sayısıdır. GitHub depolarını önce yerel olarak klonlayın.
