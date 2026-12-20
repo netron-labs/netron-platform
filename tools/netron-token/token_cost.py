@@ -1,7 +1,7 @@
 """Netron Token 1.0 — calculate costs from measured token counts."""
 import argparse
 import json
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 __version__ = "1.0.1"
 
@@ -9,7 +9,10 @@ def cost(input_tokens, output_tokens, input_rate, output_rate, cached_tokens=0, 
     i, o, c = input_tokens, output_tokens, cached_tokens
     if any(type(n) is not int or n < 0 for n in (i,o,c)) or c > i:
         raise ValueError("Invalid token counts")
-    ir, orate, cr = map(lambda x: Decimal(str(x)), (input_rate, output_rate, input_rate if cached_rate is None else cached_rate))
+    try:
+        ir, orate, cr = map(lambda x: Decimal(str(x)), (input_rate, output_rate, input_rate if cached_rate is None else cached_rate))
+    except (InvalidOperation, ValueError, TypeError) as exc:
+        raise ValueError("Invalid rates") from exc
     if any(not n.is_finite() or n < 0 for n in (ir,orate,cr)):
         raise ValueError("Invalid rates")
     return ((i-c)*ir + c*cr + o*orate)/Decimal(1000000)
