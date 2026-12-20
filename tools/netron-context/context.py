@@ -1,6 +1,9 @@
 """Build a bounded Markdown context bundle from local source files."""
 import argparse
 import re
+from fnmatch import fnmatch
+
+__version__ = '1.0.0'
 from pathlib import Path
 
 EXTENSIONS = {".py", ".js", ".ts", ".tsx", ".jsx", ".html", ".css", ".md", ".rs", ".go", ".java", ".cpp", ".cs"}
@@ -8,7 +11,7 @@ SKIP = {".git", "node_modules", "venv", "dist", "build", "__pycache__", "vendor"
 SENSITIVE = re.compile(r"secret|credential|password|token|private.key|api.key", re.I)
 SUSPECT = re.compile(r"-----BEGIN .*PRIVATE KEY-----|(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*['\"][^'\"]+['\"]", re.I)
 
-def export(root, budget=100000):
+def export(root, budget=100000, include=(), exclude=()):
     root = Path(root).resolve()
     if not root.is_dir() or budget < 1:
         raise ValueError("Expected a directory and positive character budget")
@@ -16,6 +19,9 @@ def export(root, budget=100000):
     used = 0
     for p in sorted(root.rglob("*")):
         rel = p.relative_to(root)
+        name = rel.as_posix()
+        if (include and not any(fnmatch(name, pattern) for pattern in include)) or any(fnmatch(name, pattern) for pattern in exclude):
+            continue
         if any(x in SKIP or x.startswith(".") or SENSITIVE.search(x) for x in rel.parts):
             continue
         if p.is_symlink() or not p.is_file() or p.suffix.lower() not in EXTENSIONS:
@@ -39,10 +45,19 @@ def export(root, budget=100000):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--version", action="version", version=__version__)
     p.add_argument("root")
+    p.add_argument("--include", action="append", default=[])
+    p.add_argument("--exclude", action="append", default=[])
+    p.add_argument("--output", type=Path)
     p.add_argument("--budget", type=int, default=100000)
     args = p.parse_args()
-    print(export(args.root, args.budget), end="")
+    result = export(args.root, args.budget, args.include, args.exclude)
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as f:
+            f.write(result)
+    else:
+        print(result, end="")
 
 if __name__ == "__main__":
     main()
