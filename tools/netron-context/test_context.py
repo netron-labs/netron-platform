@@ -23,5 +23,15 @@ class ContextTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export(tmp, 0)
 
+    def test_include_exclude(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("app.py", "test_app.py", "notes.md"):
+                (root / name).write_text("sample", encoding="utf-8")
+            result = export(root, include=["*.py"], exclude=["test_*"])
+            self.assertIn("## app.py", result)
+            self.assertNotIn("test_app.py", result)
+            self.assertNotIn("notes.md", result)
+
 if __name__ == "__main__":
     unittest.main()
