@@ -11,5 +11,11 @@ class AnalyzeTests(unittest.TestCase):
     def test_unicode(self):
         self.assertEqual(analyze("s\u0327 ş")["unique_words"], 1)
 
+    def test_apostrophe_variants(self):
+        source = "Ankara'nın Ankara’nın"
+        result = analyze(source)
+        self.assertEqual(result["most_common"], [("ankara'nın", 2)])
+        self.assertEqual(result["characters"], len(source))
+
 if __name__ == "__main__":
     unittest.main()
