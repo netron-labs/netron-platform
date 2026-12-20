@@ -31,3 +31,24 @@ Free Turkish-language tools for everyday tasks. Twelve browser tools for educati
 ## Yayın kontrolü
 
 Topluluk kurallarını kontrol et. Canlı bağlantıyı doğrula. Search Console üzerinden site sahipliğini doğrulayıp sitemap gönder. Gerçek ziyaret ve geri bildirimleri ölç. Bu metinler yayınlanmamış taslaklardır.
+
+## English outreach
+
+### Reddit / LinkedIn
+
+We built 12 free Turkish-language browser tools for everyday calculations, education and accessibility. No signup is required. Explore the tools and source code using the links above. Feedback and contributions are welcome.
+
+### X
+
+12 free Turkish-language browser tools. No signup. Explore: https://netron-platform.vercel.app/toplum/
+
+### Shorts
+
+0–4s: Show two products. Which is cheaper?
+4–12s: Enter prices and quantities in the unit price calculator.
+12–17s: Show the other tools.
+17–20s: Free to use. No signup.
+
+### Publication checklist
+
+Check community rules, verify the live URL, submit the sitemap after verifying site ownership, and measure genuine feedback. These are unpublished drafts. The current browser interface is Turkish.
