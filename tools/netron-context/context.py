@@ -1,6 +1,7 @@
 """Build a bounded Markdown context bundle from local source files."""
 import argparse
 import re
+import os
 from fnmatch import fnmatch
 
 __version__ = '1.0.1'
@@ -17,7 +18,12 @@ def export(root, budget=100000, include=(), exclude=()):
         raise ValueError("Expected a directory and positive character budget")
     blocks = []
     used = 0
-    for p in sorted(root.rglob("*")):
+    def candidates():
+        for directory, dirs, files in os.walk(root, followlinks=False):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith(".") and not SENSITIVE.search(d))
+            for name in sorted(files):
+                yield Path(directory) / name
+    for p in sorted(candidates()):
         rel = p.relative_to(root)
         name = rel.as_posix()
         if (include and not any(fnmatch(name, pattern) for pattern in include)) or any(fnmatch(name, pattern) for pattern in exclude):
