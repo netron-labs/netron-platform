@@ -13,3 +13,9 @@ Results: 4 and 1.5 respectively, in the currency of the supplied rates. No live 
 ## Türkçe
 
 Gerçek token sayılarını ve milyon token başına fiyatları girerek API maliyetini hesaplayın. Önbelleğe alınan giriş tokenları için ayrı fiyat girilebilir. Güncel fiyatları kullanıcı sağlar; araç token saymaz ve ağ bağlantısı kurmaz.
+
+## Batch / Toplu hesaplama
+
+`python token_cost.py 0 0 2 4 --batch usage.json`
+
+JSON array example: `[{"input_tokens":1000,"output_tokens":200}]`. The first two positional counts are ignored in batch mode.
