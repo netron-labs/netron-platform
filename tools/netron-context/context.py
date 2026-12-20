@@ -3,7 +3,7 @@ import argparse
 import re
 from fnmatch import fnmatch
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 from pathlib import Path
 
 EXTENSIONS = {".py", ".js", ".ts", ".tsx", ".jsx", ".html", ".css", ".md", ".rs", ".go", ".java", ".cpp", ".cs"}
