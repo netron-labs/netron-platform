@@ -1,5 +1,10 @@
 name: Windows desktop builds
 on:
+  pull_request:
+    paths:
+      - 'tools/netron-context/**'
+      - 'tools/netron-token/**'
+      - '.github/workflows/windows.yml'
   workflow_dispatch:
   push:
     branches: [main]
@@ -32,7 +37,9 @@ jobs:
       - name: Test
         run: |
           python -m unittest discover -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m compileall -q .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -c "import desktop"
       - name: Build
         run: |
@@ -61,5 +68,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
           BUILD_SHA: ${{ github.sha }}
         run: |
-          tag="desktop-1.0.1-${BUILD_SHA:0:7}"
-          gh release create "$tag" --target "$BUILD_SHA" --prerelease --title "Netron Desktop 1.0.1 (Windows)" --notes "Automated Windows x64 build. GUI interaction not manually verified." binaries/*/*.exe
+          tag="desktop-1.0.2-${BUILD_SHA:0:7}"
+          gh release create "$tag" --target "$BUILD_SHA" --prerelease --title "Netron Desktop 1.0.2 (Windows)" --notes "Automated Windows x64 build. GUI interaction not manually verified." binaries/*/*.exe

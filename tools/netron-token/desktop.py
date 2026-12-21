@@ -1,49 +1,173 @@
-import tkinter as tk
-from theme import setup
-from tkinter import ttk, messagebox, filedialog
+"""Compare two user-defined price schedules against the same usage."""
+import csv
 import json
-from token_cost import cost, batch_cost, __version__
+import tkinter as tk
+from tkinter import ttk, messagebox, filedialog
+from pathlib import Path
+
+from theme import setup
+from token_cost import Usage, breakdown, load_usage, __version__
+
+
+def amount(n):
+    return format(n, ",f")
+
+
+class App:
+    def __init__(self, root):
+        self.root = root
+        setup(root, "Netron Token " + __version__, "970x660")
+        root.minsize(800, 560)
+        page = ttk.Frame(root, padding=14)
+        page.pack(fill="both", expand=True)
+        title = ttk.Frame(page)
+        title.pack(fill="x")
+        ttk.Label(title, text="Netron Token", style="Title.TLabel").pack(side="left")
+        ttk.Label(title, text=f"OFFLINE   /   {__version__}", style="Section.TLabel").pack(side="right")
+        ttk.Label(page, text="Enter your own rates per million in the same currency. Blank cache rate uses input price.",
+                  style="Muted.TLabel").pack(anchor="w", pady=(2, 5))
+        form = ttk.Frame(page)
+        form.pack(fill="x")
+        form.columnconfigure((1, 2, 3), weight=1, uniform="column")
+        for col, label in enumerate(("Usage & rates", "Input", "Output", "Cached input")):
+            ttk.Label(form, text=label, style="Section.TLabel").grid(row=0, column=col, sticky="w", pady=4)
+        self.fields = []
+        self.records = None
+        self.report = None
+        self.compare = tk.BooleanVar()
+        self.alt_entries = []
+        for row, (label, values) in enumerate([
+            ("Token counts", ("1000000", "500000", "0")),
+            ("Plan A", ("2", "4", "")),
+            ("Compare B", ("", "", "")),
+        ], 1):
+            if row == 3:
+                widget = ttk.Checkbutton(form, text=label, variable=self.compare, command=self.refresh)
+            else:
+                widget = ttk.Label(form, text=label)
+            widget.grid(row=row, column=0, sticky="w", padx=(0, 18))
+            for col, default in enumerate(values, 1):
+                var = tk.StringVar(value=default)
+                self.fields.append(var)
+                entry = ttk.Entry(form, textvariable=var, width=13)
+                entry.grid(row=row, column=col, sticky="ew", padx=(0, 8), pady=2)
+                if row == 3:
+                    self.alt_entries.append(entry)
+                var.trace_add("write", self.changed)
+        bar = ttk.Frame(page)
+        bar.pack(fill="x", pady=7)
+        ttk.Button(bar, text="Calculate", command=self.refresh, style="Accent.TButton").pack(side="left")
+        ttk.Button(bar, text="Import JSON / CSV", command=self.load).pack(side="left", padx=8)
+        self.copy = ttk.Button(bar, text="Copy result", command=self.copy_result)
+        self.copy.pack(side="right")
+        self.save = ttk.Button(bar, text="Save report", command=self.save_report)
+        self.save.pack(side="right", padx=8)
+        self.source = tk.StringVar()
+        self.total = tk.StringVar()
+        self.delta = tk.StringVar()
+        ttk.Label(page, textvariable=self.source, style="Muted.TLabel").pack(anchor="w")
+        ttk.Label(page, textvariable=self.total, style="Result.TLabel").pack(anchor="w")
+        ttk.Label(page, textvariable=self.delta, style="Section.TLabel").pack(anchor="w", pady=(0, 4))
+        ttk.Style(root).configure("Treeview", rowheight=24)
+        self.table = ttk.Treeview(page, columns=("part", "tokens", "A", "B"), show="headings", height=4)
+        for key, label in zip(self.table["columns"], ("Cost breakdown", "Tokens", "Plan A", "Plan B")):
+            anchor = "w" if key == "part" else "e"
+            self.table.heading(key, text=label, anchor=anchor)
+            self.table.column(key, width=135, anchor=anchor)
+        self.table.tag_configure("total", foreground="#83e6ca", background="#223347")
+        self.table.pack(fill="both", expand=True)
+        root.update_idletasks()
+        root.minsize(max(800, page.winfo_reqwidth()), max(560, page.winfo_reqheight()))
+        root.bind("<Return>", lambda e: self.refresh())
+        self.refresh()
+
+    def changed(self, name, *_):
+        if name in map(str, self.fields[:3]):
+            self.records = None
+        self.refresh()
+
+    def refresh(self):
+        compare = self.compare.get()
+        for entry in self.alt_entries:
+            entry.configure(state="normal" if compare else "disabled")
+        self.report = None
+        self.table.delete(*self.table.get_children())
+        self.source.set("Manual usage" if self.records is None else f"Imported   /   {self.records:,} records")
+        self.table.configure(displaycolumns="#all" if compare else ("part", "tokens", "A"))
+        values = [var.get().strip() for var in self.fields]
+        plans = {}
+        try:
+            usage = Usage(*map(int, values[:3]))
+            for name, offset in [("A", 3), ("B", 6)][:1 + int(compare)]:
+                ir, out, cached = values[offset:offset+3]
+                plans[name] = breakdown(usage, ir, out, cached or None)
+        except ValueError as exc:
+            self.total.set("—")
+            self.delta.set("Use whole token counts." if not all(x.lstrip("+").isdigit() for x in values[:3])
+                           else str(exc))
+            self.copy.configure(state="disabled")
+            self.save.configure(state="disabled")
+            return
+        self.copy.configure(state="normal")
+        self.save.configure(state="normal")
+        a = plans["A"].total
+        self.total.set("Total   " + amount(a) if not compare else "Plan A   " + amount(a))
+        self.report = dict(records=self.records if self.records is not None else 1,
+                           usage=usage._asdict(), rates_per_million={},
+                           costs={k: v.report() for k, v in plans.items()})
+        for key, offset in zip(plans, (3, 6)):
+            ir, out, cached = values[offset:offset+3]
+            self.report["rates_per_million"][key] = dict(input=ir, output=out, cached=cached or ir)
+        if compare:
+            b = plans["B"].total
+            self.report["savings_with_B"] = format(a - b, "f")
+            verdict = "Same cost" if a == b else f"Plan {'B' if b < a else 'A'} saves {amount(abs(a-b))}"
+            self.delta.set(f"Plan B   {amount(b)}      /      {verdict}")
+        else:
+            self.delta.set("Enable Compare B to price the same usage with another plan.")
+        i, o, c = usage
+        for label, count, key in [("Uncached input", i-c, "uncached"), ("Cached input", c, "cached"),
+                                  ("Output", o, "output"), ("Total", i+o, "total")]:
+            charges = [amount(getattr(plan, key)) for plan in plans.values()]
+            self.table.insert("", "end", values=(label, f"{count:,}", *charges), tags=(key,))
+
+    def load(self):
+        path = filedialog.askopenfilename(filetypes=[("Usage", "*.json *.csv")])
+        if not path:
+            return
+        try:
+            usage, count = load_usage(path)
+        except (OSError, ValueError, csv.Error) as exc:
+            messagebox.showerror("Import failed", str(exc))
+            return
+        for field, value in zip(self.fields, usage):
+            field.set(str(value))
+        self.records = count
+        self.refresh()
+
+    def copy_result(self):
+        self.root.clipboard_clear()
+        text = "Total: " + self.report["costs"]["A"]["total"]
+        if "B" in self.report["costs"]:
+            text = self.total.get() + "\n" + self.delta.get()
+        self.root.clipboard_append(text)
+        self.source.set("Copied to clipboard")
+
+    def save_report(self):
+        path = filedialog.asksaveasfilename(defaultextension=".json", filetypes=[("JSON", "*.json")])
+        if path:
+            try:
+                Path(path).write_text(json.dumps(self.report, indent=2) + "\n", encoding="utf-8")
+                self.source.set("Saved " + Path(path).name)
+            except OSError as exc:
+                messagebox.showerror("Save failed", str(exc))
+
 
 def main():
-    root=tk.Tk()
-    setup(root, "Netron Token "+__version__, "680x740")
-    frame=ttk.Frame(root,padding=24)
-    frame.pack(fill="both",expand=True)
-    ttk.Label(frame,text="Netron Token",style="Title.TLabel").pack(anchor="w")
-    fields=[]
-    for label, default in [("Input tokens","1000000"),("Output tokens","500000"),("Input price / million","2"),("Output price / million","4"),("Cached input tokens","0"),("Cached price / million (optional)","")]:
-        ttk.Label(frame,text=label).pack(anchor="w",pady=(7,0))
-        var=tk.StringVar(value=default)
-        ttk.Entry(frame,textvariable=var).pack(fill="x")
-        fields.append(var)
-    result=tk.StringVar(value="Total: —")
-    detail=tk.StringVar(value="Prices are supplied by you; no live pricing.")
-    def calculate(batch=False):
-        try:
-            i,o,ir,orr,c,cr=[v.get() for v in fields]
-            if batch:
-                path=filedialog.askopenfilename(filetypes=[("JSON","*.json")])
-                if not path:
-                    return
-                with open(path,encoding="utf-8") as f:
-                    records=json.load(f)
-                if not isinstance(records,list):
-                    raise ValueError("Expected a JSON array")
-                total=batch_cost(records,ir,orr,cr or None)
-            else:
-                total=cost(int(i),int(o),ir,orr,int(c),cr or None)
-            result.set("Total: "+format(total,"f"))
-            detail.set(f"{len(records)} usage records" if batch else f"Input: {int(i):,} · Output: {int(o):,} · Cached: {int(c):,}")
-        except Exception as exc:
-            messagebox.showerror("Netron Token",str(exc))
-    bar=ttk.Frame(frame)
-    bar.pack(fill="x",pady=12)
-    ttk.Button(bar,text="Calculate",command=calculate,style="Accent.TButton").pack(side="left")
-    ttk.Button(bar,text="Import batch JSON",command=lambda:calculate(True)).pack(side="left",padx=8)
-    ttk.Label(frame,textvariable=result,style="Result.TLabel").pack(anchor="w")
-    ttk.Label(frame,textvariable=detail,style="Muted.TLabel").pack(anchor="w",pady=8)
-    ttk.Button(frame,text="Copy result",command=lambda:(root.clipboard_clear(),root.clipboard_append(result.get()))).pack(anchor="w")
+    root = tk.Tk()
+    App(root)
     root.mainloop()
+
 
 if __name__ == "__main__":
     main()

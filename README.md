@@ -1,5 +1,7 @@
 # Netron Labs
 
+1.0.2 ile [Netron Context](tools/netron-context/) dosya seçimi ve karakter bütçesi, [Netron Token](tools/netron-token/) ise fiyat karşılaştırması ve CSV desteği sunuyor.
+
 ## Windows indir / Download for Windows
 
 [Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
