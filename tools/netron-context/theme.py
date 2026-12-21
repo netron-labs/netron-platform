@@ -17,3 +17,19 @@ def setup(root, title, geometry):
     style.configure("Muted.TLabel", foreground="#a6b4c7")
     style.configure("Title.TLabel", font=("Segoe UI",24,"bold"))
     style.configure("Result.TLabel", foreground="#83e6ca", font=("Segoe UI",24,"bold"))
+    style.configure("Treeview", background="#192332", fieldbackground="#192332",
+                    foreground="#dae6f6", rowheight=29, borderwidth=0)
+    style.map("Treeview", background=[("selected", "#225a60")])
+    style.configure("Treeview.Heading", background="#26364a", foreground="#d3dfef",
+                    padding=7, borderwidth=0)
+    style.map("Treeview.Heading", background=[("active", "#36516c")])
+    style.configure("Horizontal.TProgressbar", background="#54dabb",
+                    troughcolor="#253348", borderwidth=0)
+    style.configure("Section.TLabel", foreground="#83e6ca", font=("Segoe UI", 11, "bold"))
+    style.configure("TCheckbutton", foreground="#e4eaf3", background="#10151e")
+    style.map("TCheckbutton", background=[("active", "#26364a")])
+    for widget in ("TEntry", "Treeview", "Horizontal.TProgressbar", "TScrollbar"):
+        style.configure(widget, bordercolor="#34445b", darkcolor="#34445b", lightcolor="#34445b")
+    style.map("TEntry", bordercolor=[("focus", "#54dabb")], fieldbackground=[("disabled", "#151e2b")])
+    style.configure("TScrollbar", background="#36475e", troughcolor="#192332", arrowcolor="#b9d4ec")
+    style.map("TScrollbar", background=[("active", "#536c88")])

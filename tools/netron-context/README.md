@@ -1,6 +1,26 @@
-# Netron Context 1.0.1
+# Netron Context 1.0.2
 
-## Windows indir / Download for Windows
+Review files beside the Markdown preview, toggle individual paths and track the character limit.
+
+Markdown önizlemesinin yanında dosyaları seçin ve kalan karakter bütçesini takip edin.
+
+![Netron Context 1.0.2, Tkinter on Linux](desktop.png)
+
+## 1.0.2 guide / Kullanım
+
+Choose a folder and press **Generate** or Ctrl+Enter. Double-click a file or press Space to exclude or restore it. **Restore files** clears manual exclusions. A rescan reads the current files on disk. Budget counts Markdown headings and fences too. A file marked **Budget** did not fit. Smaller files may still fit. Protected content is never shown in the preview when detected.
+
+Klasörü seçip **Generate** veya Ctrl+Enter ile tarayın. Çift tık veya boşluk tuşu dosyayı çıkarır ya da geri ekler. **Restore files** elle yapılan seçimleri sıfırlar. Her taramada dosyalar diskten tekrar okunur. Başlık ve kod çitleri de bütçeye dahildir. **Budget** işaretli dosya sığmamıştır. Daha küçük dosyalar yine de eklenebilir.
+
+```sh
+python context.py ./project --budget 50000 --report --output context.md 2> report.json
+```
+
+The optional report lists paths, included character counts, status and skip counts on stderr. Review paths before sharing. Filtered directories are pruned before counting.
+
+İsteğe bağlı rapor dosya yollarını, eklenen karakter sayılarını, durumları ve atlama sayılarını standart hata akışına yazar. Paylaşmadan önce yolları kontrol edin. Baştan elenen klasörlerin içeriği sayılmaz.
+
+## Windows 1.0.1 / Previous downloads / Önceki sürüm
 
 [Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
 
@@ -30,6 +50,6 @@ Output must not already exist. / Çıktı dosyası önceden mevcut olmamalıdır
 
 ## Windows desktop / Windows masaüstü
 
-Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. Windows binaries and GUI behavior have not yet been verified.
+Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. The screenshot shows Tkinter on Linux. Check Releases for Windows builds.
 
-Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Windows derlemesi ve arayüz testleri henüz doğrulanmadı.
+Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Ekran görüntüsü Linux üzerinde Tkinter ile alındı. Windows derlemeleri için Releases bölümüne bakın.

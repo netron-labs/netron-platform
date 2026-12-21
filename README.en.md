@@ -1,5 +1,7 @@
 # Netron Labs
 
+In 1.0.2, [Netron Context](tools/netron-context/) adds interactive file selection and a character meter. [Netron Token](tools/netron-token/) compares prices and imports CSV usage.
+
 ## Download for Windows
 
 [Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
