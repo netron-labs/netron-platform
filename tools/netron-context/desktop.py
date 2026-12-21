@@ -12,6 +12,18 @@ def patterns(value):
     return [x.strip() for x in value.split(",") if x.strip()]
 
 
+def preview_lines(bundle):
+    """Use block lengths so Markdown headings inside source cannot steal focus."""
+    offset, line = 0, 1
+    lines = {}
+    for index, (_, size, state) in enumerate(bundle.files):
+        if state == "Included":
+            lines[str(index)] = line
+            line += bundle.markdown.count("\n", offset, offset + size)
+            offset += size
+    return lines
+
+
 class App:
     def __init__(self, root):
         self.root = root
@@ -67,7 +79,7 @@ class App:
         left, right = ttk.Frame(panes), ttk.Frame(panes)
         panes.add(left, weight=2)
         panes.add(right, weight=3)
-        ttk.Label(left, text="Files   ·   Double-click or Space to toggle").pack(anchor="w", pady=4)
+        ttk.Label(left, text="Select to preview  ·  Space to toggle").pack(anchor="w", pady=4)
         self.tree = ttk.Treeview(left, columns=("path", "size", "state"), show="headings",
                                  selectmode="browse", height=5)
         for key, label, width in [("path", "Path", 170), ("size", "Chars", 75), ("state", "Status", 90)]:
@@ -80,6 +92,8 @@ class App:
         ttk.Label(right, text="Markdown   ·   Review before sharing").pack(anchor="w", pady=4)
         self.output = tk.Text(right, width=32, height=5, wrap="none", bg="#192332", fg="#e4eaf3",
                               font=("Consolas", 11), relief="flat", highlightthickness=0, padx=12, pady=10, state="disabled")
+        self.output.tag_configure("current", background="#225a60", foreground="#aeffea")
+        self.tree.bind("<<TreeviewSelect>>", self.jump)
         for parent, widget in [(left, self.tree), (right, self.output)]:
             for axis, side, fill in [("x", "bottom", "x"), ("y", "right", "y")]:
                 sb = ttk.Scrollbar(parent, orient="horizontal" if axis == "x" else "vertical",
@@ -90,6 +104,17 @@ class App:
         root.update_idletasks()
         root.minsize(max(800, bar.winfo_reqwidth() + 40), max(530, page.winfo_reqheight() - 80))
         root.bind("<Control-Return>", lambda e: self.generate())
+
+    def jump(self, event=None):
+        self.output.tag_remove("current", "1.0", "end")
+        selected = self.tree.selection()
+        if not self.bundle or not selected:
+            return
+        line = self.lines.get(selected[0])
+        if line:
+            self.output.tag_add("current", f"{line}.0", f"{line}.end")
+            self.output.yview(f"{line}.0")
+            self.output.xview_moveto(0)
 
     def choose(self):
         path = filedialog.askdirectory()
@@ -152,6 +177,7 @@ class App:
                 self.stats.set("Scan failed")
                 messagebox.showerror("Netron Context", str(exc))
                 return
+            self.lines = preview_lines(bundle)
             self.bundle = bundle
             for index, (path, size, state) in enumerate(bundle.files):
                 self.tree.insert("", "end", iid=str(index), values=(path, size or "—", state), tags=(state,))
