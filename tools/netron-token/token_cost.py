@@ -3,7 +3,7 @@ import argparse
 import json
 from decimal import Decimal, InvalidOperation
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 def cost(input_tokens, output_tokens, input_rate, output_rate, cached_tokens=0, cached_rate=None):
     i, o, c = input_tokens, output_tokens, cached_tokens
@@ -19,6 +19,7 @@ def cost(input_tokens, output_tokens, input_rate, output_rate, cached_tokens=0, 
 
 def batch_cost(records, input_rate, output_rate, cached_rate=None):
     """Sum usage records with a shared pricing schedule."""
+    cost(0, 0, input_rate, output_rate, cached_rate=cached_rate)
     return sum((cost(row["input_tokens"], row["output_tokens"], input_rate, output_rate,
                      row.get("cached_tokens", 0), cached_rate) for row in records), Decimal(0))
 
