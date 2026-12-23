@@ -4,7 +4,7 @@ import re
 import os
 from fnmatch import fnmatch
 
-__version__ = '1.0.1'
+__version__ = '1.0.2'
 from pathlib import Path
 
 EXTENSIONS = {".py", ".js", ".ts", ".tsx", ".jsx", ".html", ".css", ".md", ".rs", ".go", ".java", ".cpp", ".cs"}
@@ -37,7 +37,11 @@ def export(root, budget=100000, include=(), exclude=()):
         try:
             if p.stat().st_size > budget:
                 continue
-            data = p.read_text(encoding="utf-8")
+            with p.open("rb") as f:
+                raw = f.read(budget + 1)
+            if len(raw) > budget:
+                continue
+            data = raw.decode("utf-8")
         except (OSError, UnicodeError):
             continue
         if SUSPECT.search(data):
