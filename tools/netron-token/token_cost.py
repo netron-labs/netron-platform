@@ -20,8 +20,16 @@ def cost(input_tokens, output_tokens, input_rate, output_rate, cached_tokens=0, 
 def batch_cost(records, input_rate, output_rate, cached_rate=None):
     """Sum usage records with a shared pricing schedule."""
     cost(0, 0, input_rate, output_rate, cached_rate=cached_rate)
-    return sum((cost(row["input_tokens"], row["output_tokens"], input_rate, output_rate,
-                     row.get("cached_tokens", 0), cached_rate) for row in records), Decimal(0))
+    total = Decimal(0)
+    for index, row in enumerate(records, 1):
+        try:
+            if not isinstance(row, dict):
+                raise ValueError("Expected an object")
+            total += cost(row["input_tokens"], row["output_tokens"], input_rate, output_rate,
+                          row.get("cached_tokens", 0), cached_rate)
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid usage record {index}: {exc}") from exc
+    return total
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
