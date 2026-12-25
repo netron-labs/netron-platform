@@ -44,5 +44,14 @@ class ContextTests(unittest.TestCase):
             self.assertNotIn("b.py", result)
             self.assertEqual(result, export(root, 80))
 
+    def test_unicode_character_budget(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = "şğüöçİ" * 10
+            (root / "a.md").write_text(data, encoding="utf-8")
+            result = export(root, 90)
+            self.assertIn(data, result)
+            self.assertLessEqual(len(result), 90)
+
 if __name__ == "__main__":
     unittest.main()
