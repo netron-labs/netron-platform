@@ -33,9 +33,14 @@ def batch_cost(records, input_rate, output_rate, cached_rate=None):
 
 def compare_costs(input_tokens, output_tokens, schedules, cached_tokens=0):
     """Compare user-supplied pricing schedules without hardcoded prices."""
+    if not isinstance(schedules, dict) or not schedules:
+        raise ValueError("Expected a nonempty object of model pricing schedules")
+    cost(input_tokens, output_tokens, 0, 0, cached_tokens)
     results = []
     for name, rates in schedules.items():
-        if not isinstance(rates, dict):
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Model names must be nonempty strings")
+        if not isinstance(rates, dict) or not {"input_rate", "output_rate"} <= rates.keys():
             raise ValueError(f"Invalid pricing schedule: {name}")
         amount = cost(input_tokens, output_tokens, rates["input_rate"],
                       rates["output_rate"], cached_tokens, rates.get("cached_rate"))
