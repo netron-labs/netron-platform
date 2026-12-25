@@ -37,13 +37,18 @@ def export(root, budget=100000, include=(), exclude=()):
         if not p.resolve().is_relative_to(root):
             continue
         try:
-            if p.stat().st_size > budget:
+            remaining = budget - used
+            # UTF-8 uses at most four bytes per Unicode code point.
+            byte_limit = remaining * 4
+            if p.stat().st_size > byte_limit:
                 continue
             with p.open("rb") as f:
-                raw = f.read(budget + 1)
-            if len(raw) > budget:
+                raw = f.read(byte_limit + 1)
+            if len(raw) > byte_limit:
                 continue
             data = raw.decode("utf-8")
+            if len(data) > remaining:
+                continue
         except (OSError, UnicodeError):
             continue
         if SUSPECT.search(data):
