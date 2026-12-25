@@ -20,10 +20,12 @@ def export(root, budget=100000, include=(), exclude=()):
     used = 0
     def candidates():
         for directory, dirs, files in os.walk(root, followlinks=False):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith(".") and not SENSITIVE.search(d))
+            dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith(".") and not SENSITIVE.search(d) and not (Path(directory) / d).is_symlink())
             for name in sorted(files):
                 yield Path(directory) / name
-    for p in sorted(candidates()):
+    for p in candidates():
+        if budget - used < 12:
+            break
         rel = p.relative_to(root)
         name = rel.as_posix()
         if (include and not any(fnmatch(name, pattern) for pattern in include)) or any(fnmatch(name, pattern) for pattern in exclude):
