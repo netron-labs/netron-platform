@@ -22,6 +22,9 @@ def main():
     output = tk.Text(preview, wrap="none", height=12, bg="#192332", fg="#e4eaf3", insertbackground="white", font=("Consolas",11), relief="flat", padx=12, pady=12)
     scroll = ttk.Scrollbar(preview, command=output.yview)
     output.configure(yscrollcommand=scroll.set)
+    horizontal = ttk.Scrollbar(preview, orient="horizontal", command=output.xview)
+    output.configure(xscrollcommand=horizontal.set, undo=True)
+    horizontal.pack(side="bottom", fill="x")
     scroll.pack(side="right", fill="y")
     output.pack(side="left", fill="both", expand=True)
     def patterns(var):
@@ -58,6 +61,9 @@ def main():
         except Exception as exc:
             messagebox.showerror("Netron Context",str(exc))
     def save():
+        if not output.get("1.0", "end-1c").strip():
+            messagebox.showinfo("Netron Context", "Generate a context bundle first.")
+            return
         path = filedialog.asksaveasfilename(defaultextension=".md",filetypes=[("Markdown","*.md")])
         if path:
             try:
@@ -75,6 +81,7 @@ def main():
     progress = ttk.Progressbar(frame, mode="indeterminate")
     progress.pack(fill="x", pady=4)
     preview.pack(fill="both",expand=True)
+    root.bind("<Control-s>", lambda event: save())
     try:
         root.mainloop()
     finally:
