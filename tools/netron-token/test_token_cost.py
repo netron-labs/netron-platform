@@ -29,3 +29,9 @@ class CostTests(unittest.TestCase):
                      "cheap": {"input_rate": 2, "output_rate": 4, "cached_rate": 1}}
         self.assertEqual(compare_costs(1000000, 500000, schedules, 500000),
                          [("cheap", Decimal("3.5")), ("expensive", Decimal("8"))])
+
+    def test_invalid_comparison_schedules(self):
+        for schedules in ({}, [], {"model": {}}, {"": {"input_rate": 1, "output_rate": 2}}):
+            with self.subTest(schedules=schedules):
+                with self.assertRaises(ValueError):
+                    compare_costs(100, 20, schedules)
