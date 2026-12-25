@@ -3,7 +3,7 @@ import argparse
 import json
 from decimal import Decimal, InvalidOperation
 
-__version__ = "1.2.0.dev0"
+__version__ = "1.2.0"
 
 def cost(input_tokens, output_tokens, input_rate, output_rate, cached_tokens=0, cached_rate=None):
     i, o, c = input_tokens, output_tokens, cached_tokens
