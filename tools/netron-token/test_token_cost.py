@@ -1,6 +1,6 @@
 import unittest
 from decimal import Decimal
-from token_cost import cost, batch_cost
+from token_cost import cost, batch_cost, compare_costs
 
 class CostTests(unittest.TestCase):
     def test_standard(self):
@@ -23,3 +23,9 @@ class CostTests(unittest.TestCase):
     def test_batch_invalid_count(self):
         with self.assertRaises(ValueError):
             batch_cost([{"input_tokens": 1, "output_tokens": 0, "cached_tokens": 2}], 2, 4)
+
+    def test_compare_costs(self):
+        schedules = {"expensive": {"input_rate": 4, "output_rate": 8},
+                     "cheap": {"input_rate": 2, "output_rate": 4, "cached_rate": 1}}
+        self.assertEqual(compare_costs(1000000, 500000, schedules, 500000),
+                         [("cheap", Decimal("3.5")), ("expensive", Decimal("8"))])
