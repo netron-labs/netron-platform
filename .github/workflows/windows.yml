@@ -61,5 +61,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           BUILD_SHA: ${{ github.sha }}
         run: |
-          tag="desktop-1.0.1-${BUILD_SHA:0:7}"
-          gh release create "$tag" --target "$BUILD_SHA" --prerelease --title "Netron Desktop 1.0.1 (Windows)" --notes "Automated Windows x64 build. GUI interaction not manually verified." binaries/*/*.exe
+          tag="v1.2.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          test -f binaries/NetronContext-windows-x64/NetronContext.exe
+          test -f binaries/NetronToken-windows-x64/NetronToken.exe
+          gh release create "$tag" --target "$BUILD_SHA" --title "Netron Desktop 1.2.0 (Windows x64)" --notes "Background context export, Unicode budgets, model cost comparison, improved dark theme and validation. Automated tests and Windows builds passed. GUI interaction not manually verified." binaries/*/*.exe

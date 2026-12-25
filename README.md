@@ -2,9 +2,9 @@
 
 ## Windows indir / Download for Windows
 
-[Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
+[Netron Context 1.2.0 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/v1.2.0/NetronContext.exe) · [Netron Token 1.2.0 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/v1.2.0/NetronToken.exe)
 
-Windows x64 prerelease. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
+Windows x64. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
 
 
 [English documentation](README.en.md) · [Ücretsiz araçları hemen dene](https://netron-platform.vercel.app/toplum/)
@@ -106,3 +106,9 @@ Startup programları, iş birlikleri, ürün pilotları veya Nethost talepleri i
 ---
 
 © 2026 Netron Labs.
+
+## 1.2.0 yenilikleri
+
+- Context: arka planda tarama, Unicode karakter bütçesi, geliştirilmiş önizleme.
+- Token: model maliyet karşılaştırması, JSON fiyat listeleri, hassas ondalık hesaplama.
+- Ortak koyu tema ve otomatik Windows/Linux testleri.

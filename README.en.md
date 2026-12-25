@@ -2,9 +2,9 @@
 
 ## Download for Windows
 
-[Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
+[Netron Context 1.2.0 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/v1.2.0/NetronContext.exe) · [Netron Token 1.2.0 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/v1.2.0/NetronToken.exe)
 
-Windows x64 prerelease. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
+Windows x64. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
 
 
 Independent Turkish-language AI research and digital tools.
@@ -33,3 +33,7 @@ The Python tools target Python 3.10 or newer. See each tool's documentation for 
 Report reproducible bugs, propose accessibility improvements, or contribute focused tests. Include expected behavior, actual behavior and verification steps. Never include private data or credentials in examples.
 
 [Report an issue](https://github.com/netron-labs/netron-platform/issues/new) | [Browse pull requests](https://github.com/netron-labs/netron-platform/pulls)
+
+## What's new in 1.2.0
+
+Background context export, Unicode budgets, model pricing comparison, improved dark theme and automated Windows/Linux tests.

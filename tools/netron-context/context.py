@@ -4,7 +4,7 @@ import re
 import os
 from fnmatch import fnmatch
 
-__version__ = '1.0.2'
+__version__ = '1.2.0'
 from pathlib import Path
 
 EXTENSIONS = {".py", ".js", ".ts", ".tsx", ".jsx", ".html", ".css", ".md", ".rs", ".go", ".java", ".cpp", ".cs"}
@@ -20,10 +20,12 @@ def export(root, budget=100000, include=(), exclude=()):
     used = 0
     def candidates():
         for directory, dirs, files in os.walk(root, followlinks=False):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith(".") and not SENSITIVE.search(d))
+            dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith(".") and not SENSITIVE.search(d) and not (Path(directory) / d).is_symlink())
             for name in sorted(files):
                 yield Path(directory) / name
-    for p in sorted(candidates()):
+    for p in candidates():
+        if budget - used < 12:
+            break
         rel = p.relative_to(root)
         name = rel.as_posix()
         if (include and not any(fnmatch(name, pattern) for pattern in include)) or any(fnmatch(name, pattern) for pattern in exclude):
@@ -35,13 +37,18 @@ def export(root, budget=100000, include=(), exclude=()):
         if not p.resolve().is_relative_to(root):
             continue
         try:
-            if p.stat().st_size > budget:
+            remaining = budget - used
+            # UTF-8 uses at most four bytes per Unicode code point.
+            byte_limit = remaining * 4
+            if p.stat().st_size > byte_limit:
                 continue
             with p.open("rb") as f:
-                raw = f.read(budget + 1)
-            if len(raw) > budget:
+                raw = f.read(byte_limit + 1)
+            if len(raw) > byte_limit:
                 continue
             data = raw.decode("utf-8")
+            if len(data) > remaining:
+                continue
         except (OSError, UnicodeError):
             continue
         if SUSPECT.search(data):
