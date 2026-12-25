@@ -32,3 +32,22 @@ JSON array example: `[{"input_tokens":1000,"output_tokens":200}]`. The first two
 Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. Windows binaries and GUI behavior have not yet been verified.
 
 Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Windows derlemesi ve arayüz testleri henüz doğrulanmadı.
+
+## 1.2.0 development preview
+
+Compare model costs using your own rates per million tokens, in the same currency.
+Create a file named `prices.json`:
+
+```json
+{
+  "Model A": {"input_rate": 2, "output_rate": 4, "cached_rate": 1},
+  "Model B": {"input_rate": 3, "output_rate": 5}
+}
+```
+
+```sh
+python token_cost.py 1000000 500000 --cached-tokens 200000 --compare prices.json
+```
+
+The desktop **Compare models** button accepts the same file. Prices are examples,
+not live provider prices. This feature is under development on `dev/1.2.0`.
