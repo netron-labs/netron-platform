@@ -1,4 +1,5 @@
 import tkinter as tk
+from concurrent.futures import ThreadPoolExecutor
 from theme import setup
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
@@ -25,14 +26,35 @@ def main():
     output.pack(side="left", fill="both", expand=True)
     def patterns(var):
         return [s.strip() for s in var.get().split(",") if s.strip()]
+    executor = ThreadPoolExecutor(max_workers=1)
+    def finish(future, limit):
+        if not future.done():
+            root.after(75, finish, future, limit)
+            return
+        try:
+            result = future.result()
+            output.delete("1.0", "end")
+            output.insert("1.0", result)
+            status.set(f"{len(result):,} / {limit:,} characters · {len(result)/limit:.1%} used")
+        except Exception as exc:
+            status.set("Generation failed")
+            messagebox.showerror("Netron Context", str(exc))
+        finally:
+            generate_button.configure(state="normal")
+            progress.stop()
+
     def generate():
         try:
             if not folder.get().strip():
                 raise ValueError("Choose a project folder")
-            result = export(folder.get(),int(budget.get()),patterns(include),patterns(exclude))
-            output.delete("1.0","end")
-            output.insert("1.0",result)
-            status.set(f"{len(result):,} characters · Review before sharing")
+            limit = int(budget.get())
+            if limit < 1:
+                raise ValueError("Budget must be positive")
+            future = executor.submit(export, folder.get(), limit, patterns(include), patterns(exclude))
+            generate_button.configure(state="disabled")
+            status.set("Scanning project locally…")
+            progress.start(15)
+            root.after(75, finish, future, limit)
         except Exception as exc:
             messagebox.showerror("Netron Context",str(exc))
     def save():
@@ -44,13 +66,19 @@ def main():
                 messagebox.showerror("Save failed",str(exc))
     bar=ttk.Frame(frame)
     bar.pack(fill="x",pady=10)
-    ttk.Button(bar,text="Generate",command=generate,style="Accent.TButton").pack(side="left")
+    generate_button = ttk.Button(bar,text="Generate",command=generate,style="Accent.TButton")
+    generate_button.pack(side="left")
     ttk.Button(bar,text="Save Markdown",command=save).pack(side="left",padx=8)
     ttk.Label(frame,text="Review output for secrets before sharing.").pack(anchor="w")
     ttk.Button(bar,text="Copy",command=lambda: (root.clipboard_clear(),root.clipboard_append(output.get("1.0","end-1c")))).pack(side="left")
     ttk.Label(frame,textvariable=status,style="Muted.TLabel").pack(anchor="w",pady=6)
+    progress = ttk.Progressbar(frame, mode="indeterminate")
+    progress.pack(fill="x", pady=4)
     preview.pack(fill="both",expand=True)
-    root.mainloop()
+    try:
+        root.mainloop()
+    finally:
+        executor.shutdown(wait=False, cancel_futures=True)
 
 if __name__ == "__main__":
     main()
