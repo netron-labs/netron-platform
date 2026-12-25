@@ -33,3 +33,13 @@ Output must not already exist. / Çıktı dosyası önceden mevcut olmamalıdır
 Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. Windows binaries and GUI behavior have not yet been verified.
 
 Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Windows derlemesi ve arayüz testleri henüz doğrulanmadı.
+
+## 1.2.0 development preview
+
+The desktop export runs in a background worker, displays activity while scanning,
+and reports the used character budget on completion. The preview supports
+horizontal scrolling, undo and Ctrl+S to save. Unicode text is counted in
+characters rather than UTF-8 bytes. Review all generated text before sharing:
+secret detection is heuristic, not a guarantee.
+
+These changes are under development on `dev/1.2.0`, not a published release.
