@@ -36,6 +36,8 @@ def main():
             result.set("Total: "+format(total,"f"))
             detail.set(f"{len(records)} usage records" if batch else f"Input: {int(i):,} · Output: {int(o):,} · Cached: {int(c):,}")
         except Exception as exc:
+            result.set("Total: —")
+            detail.set("Calculation failed; check your inputs.")
             messagebox.showerror("Netron Token",str(exc))
     def compare():
         path=filedialog.askopenfilename(filetypes=[("JSON","*.json")])
@@ -69,7 +71,13 @@ def main():
     ttk.Button(bar,text="Compare models",command=compare).pack(side="left")
     ttk.Label(frame,textvariable=result,style="Result.TLabel").pack(anchor="w")
     ttk.Label(frame,textvariable=detail,style="Muted.TLabel").pack(anchor="w",pady=8)
-    ttk.Button(frame,text="Copy result",command=lambda:(root.clipboard_clear(),root.clipboard_append(result.get()))).pack(anchor="w")
+    def copy_result():
+        if result.get() == "Total: —":
+            return
+        root.clipboard_clear()
+        root.clipboard_append(result.get())
+        detail.set("Result copied to clipboard.")
+    ttk.Button(frame,text="Copy result",command=copy_result).pack(anchor="w")
     root.bind("<Return>", lambda event: calculate())
     root.mainloop()
 
