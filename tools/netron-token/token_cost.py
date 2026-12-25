@@ -31,6 +31,16 @@ def batch_cost(records, input_rate, output_rate, cached_rate=None):
             raise ValueError(f"Invalid usage record {index}: {exc}") from exc
     return total
 
+def compare_costs(input_tokens, output_tokens, schedules, cached_tokens=0):
+    """Compare user-supplied pricing schedules without hardcoded prices."""
+    results = []
+    for name, rates in schedules.items():
+        amount = cost(input_tokens, output_tokens, rates["input_rate"],
+                      rates["output_rate"], cached_tokens, rates.get("cached_rate"))
+        results.append((name, amount))
+    return sorted(results, key=lambda item: (item[1], item[0]))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
