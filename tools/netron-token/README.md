@@ -1,10 +1,10 @@
-# Netron Token 1.0.1
+# Netron Token 1.2.0
 
 ## Windows indir / Download for Windows
 
-[Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
+[Netron Context 1.2.0 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/v1.2.0/NetronContext.exe) · [Netron Token 1.2.0 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/v1.2.0/NetronToken.exe)
 
-Windows x64 prerelease. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
+Windows x64. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
 
 
 Python 3.10+. Offline API cost calculator using actual token counts and user-provided prices per million tokens.
@@ -29,11 +29,11 @@ JSON array example: `[{"input_tokens":1000,"output_tokens":200}]`. The first two
 
 ## Windows desktop / Windows masaüstü
 
-Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. Windows binaries and GUI behavior have not yet been verified.
+Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. GUI interaction has not been manually verified.
 
-Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Windows derlemesi ve arayüz testleri henüz doğrulanmadı.
+Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Manuel arayüz testleri henüz doğrulanmadı.
 
-## 1.2.0 development preview
+## What's new in 1.2.0
 
 Compare model costs using your own rates per million tokens, in the same currency.
 Create a file named `prices.json`:
@@ -50,4 +50,4 @@ python token_cost.py 1000000 500000 --cached-tokens 200000 --compare prices.json
 ```
 
 The desktop **Compare models** button accepts the same file. Prices are examples,
-not live provider prices. This feature is under development on `dev/1.2.0`.
+not live provider prices. 
