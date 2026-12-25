@@ -1,10 +1,10 @@
-# Netron Context 1.0.1
+# Netron Context 1.2.0
 
 ## Windows indir / Download for Windows
 
-[Netron Context 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronContext.exe) · [Netron Token 1.0.1 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/desktop-1.0.1-f045398/NetronToken.exe)
+[Netron Context 1.2.0 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/v1.2.0/NetronContext.exe) · [Netron Token 1.2.0 (EXE)](https://github.com/netron-labs/netron-platform/releases/download/v1.2.0/NetronToken.exe)
 
-Windows x64 prerelease. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
+Windows x64. No separate Python installation required. GUI interaction has not been manually verified. [All releases](https://github.com/netron-labs/netron-platform/releases).
 
 
 Local source-to-Markdown exporter / Yerel kaynak kodu bağlam aktarıcısı.
@@ -30,11 +30,11 @@ Output must not already exist. / Çıktı dosyası önceden mevcut olmamalıdır
 
 ## Windows desktop / Windows masaüstü
 
-Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. Windows binaries and GUI behavior have not yet been verified.
+Run `py desktop.py` from this directory with Python 3.10+ and Tkinter. Run `build-windows.bat` to build an EXE locally. Dark theme, clipboard controls and local processing. GUI interaction has not been manually verified.
 
-Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Windows derlemesi ve arayüz testleri henüz doğrulanmadı.
+Python 3.10+ ile `py desktop.py` komutunu çalıştırın. EXE oluşturmak için `build-windows.bat` kullanın. Koyu tema ve panoya kopyalama desteği vardır. Manuel arayüz testleri henüz doğrulanmadı.
 
-## 1.2.0 development preview
+## What's new in 1.2.0
 
 The desktop export runs in a background worker, displays activity while scanning,
 and reports the used character budget on completion. The preview supports
@@ -42,4 +42,4 @@ horizontal scrolling, undo and Ctrl+S to save. Unicode text is counted in
 characters rather than UTF-8 bytes. Review all generated text before sharing:
 secret detection is heuristic, not a guarantee.
 
-These changes are under development on `dev/1.2.0`, not a published release.
+
