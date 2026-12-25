@@ -38,12 +38,15 @@ def main():
             result = future.result()
             output.delete("1.0", "end")
             output.insert("1.0", result)
+            output.edit_reset()
             status.set(f"{len(result):,} / {limit:,} characters · {len(result)/limit:.1%} used")
         except Exception as exc:
             status.set("Generation failed")
             messagebox.showerror("Netron Context", str(exc))
         finally:
             generate_button.configure(state="normal")
+            save_button.configure(state="normal")
+            copy_button.configure(state="normal")
             progress.stop()
 
     def generate():
@@ -55,12 +58,18 @@ def main():
                 raise ValueError("Budget must be positive")
             future = executor.submit(export, folder.get(), limit, patterns(include), patterns(exclude))
             generate_button.configure(state="disabled")
+            save_button.configure(state="disabled")
+            copy_button.configure(state="disabled")
+            output.delete("1.0", "end")
+            output.edit_reset()
             status.set("Scanning project locally…")
             progress.start(15)
             root.after(75, finish, future, limit)
         except Exception as exc:
             messagebox.showerror("Netron Context",str(exc))
     def save():
+        if generate_button.instate(["disabled"]):
+            return
         if not output.get("1.0", "end-1c").strip():
             messagebox.showinfo("Netron Context", "Generate a context bundle first.")
             return
@@ -74,9 +83,11 @@ def main():
     bar.pack(fill="x",pady=10)
     generate_button = ttk.Button(bar,text="Generate",command=generate,style="Accent.TButton")
     generate_button.pack(side="left")
-    ttk.Button(bar,text="Save Markdown",command=save).pack(side="left",padx=8)
+    save_button = ttk.Button(bar,text="Save Markdown",command=save)
+    save_button.pack(side="left",padx=8)
     ttk.Label(frame,text="Review output for secrets before sharing.").pack(anchor="w")
-    ttk.Button(bar,text="Copy",command=lambda: (root.clipboard_clear(),root.clipboard_append(output.get("1.0","end-1c")))).pack(side="left")
+    copy_button = ttk.Button(bar,text="Copy",command=lambda: (root.clipboard_clear(),root.clipboard_append(output.get("1.0","end-1c"))))
+    copy_button.pack(side="left")
     ttk.Label(frame,textvariable=status,style="Muted.TLabel").pack(anchor="w",pady=6)
     progress = ttk.Progressbar(frame, mode="indeterminate")
     progress.pack(fill="x", pady=4)
